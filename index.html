@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio Guadalupano</title>
+<meta name="description" content="Laboratorio Guadalupano — laboratorio clínico en Uruapan, Michoacán. Sistema de información en desarrollo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F4F5F1;
+    --paper-line: #DADCD4;
+    --ink: #13233F;
+    --ink-soft: #4A5A73;
+    --teal: #1F6F6E;
+    --teal-soft: #E4EFEE;
+    --stamp-red: #B4472E;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    min-height:100vh;
+  }
+
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 32px 20px;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .card{ animation: rise 0.6s ease-out both; }
+    .stamp{ animation: settle 0.5s 0.35s ease-out both; }
+  }
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  @keyframes settle{
+    from{ opacity:0; transform: rotate(-9deg) scale(0.9); }
+    to{ opacity:1; transform: rotate(-6deg) scale(1); }
+  }
+
+  .card{
+    width:100%;
+    max-width: 560px;
+    background: #FFFFFF;
+    border: 1px solid var(--paper-line);
+    position: relative;
+    padding: 44px 40px 36px;
+  }
+
+  /* perforated edge, top and bottom, like a specimen requisition slip */
+  .card::before, .card::after{
+    content:"";
+    position:absolute;
+    left:0; right:0;
+    height:0;
+    border-top: 2px dashed var(--paper-line);
+  }
+  .card::before{ top: -1px; }
+  .card::after{ bottom: -1px; }
+
+  .eyebrow{
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:16px; height:1px;
+    background: var(--teal);
+    display:inline-block;
+  }
+
+  h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 5.5vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .sub{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+  }
+
+  .divider{
+    border:none;
+    border-top: 1px solid var(--paper-line);
+    margin: 0 0 26px;
+  }
+
+  .field-row{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    padding: 7px 0;
+    border-bottom: 1px dotted var(--paper-line);
+  }
+  .field-row span:first-child{
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10.5px;
+    color: #8C97A8;
+  }
+  .field-row span:last-child{
+    color: var(--ink);
+    text-align:right;
+  }
+  .field-row a{
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .field-row a:hover, .field-row a:focus-visible{
+    border-bottom-color: var(--teal);
+  }
+
+  .status-block{
+    margin-top: 30px;
+    display:flex;
+    align-items:center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stamp{
+    border: 2px solid var(--stamp-red);
+    color: var(--stamp-red);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    transform: rotate(-6deg);
+    white-space: nowrap;
+  }
+
+  .barcode{
+    display:flex;
+    align-items:flex-end;
+    gap:2px;
+    height: 30px;
+  }
+  .barcode span{
+    display:block;
+    width: 2px;
+    background: var(--ink);
+    opacity: 0.75;
+  }
+
+  footer{
+    margin-top: 34px;
+    padding-top: 16px;
+    border-top: 1px solid var(--paper-line);
+    font-size: 10.5px;
+    color: #97A1AF;
+    letter-spacing: 0.02em;
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+    <p class="eyebrow">Laboratorio clínico · Uruapan, Michoacán</p>
+    <h1>Laboratorio Guadalupano</h1>
+    <p class="sub">Estamos construyendo nuestro sistema de información de salud.</p>
+
+    <hr class="divider">
+
+    <div class="field-row">
+      <span>Contacto</span>
+      <span><a href="mailto:contacto@laboratorioguadalupano.com">contacto@laboratorioguadalupano.com</a></span>
+    </div>
+    <div class="field-row">
+      <span>Ubicación</span>
+      <span>Uruapan, Michoacán, México</span>
+    </div>
+    <div class="field-row">
+      <span>Giro</span>
+      <span>Laboratorio de análisis clínicos</span>
+    </div>
+
+    <div class="status-block">
+      <div class="stamp">En desarrollo</div>
+      <div class="barcode" aria-hidden="true">
+        <span style="height:60%"></span><span style="height:100%"></span><span style="height:40%"></span>
+        <span style="height:80%"></span><span style="height:55%"></span><span style="height:100%"></span>
+        <span style="height:30%"></span><span style="height:70%"></span><span style="height:90%"></span>
+        <span style="height:45%"></span><span style="height:100%"></span><span style="height:60%"></span>
+      </div>
+    </div>
+
+    <footer>
+      Laboratorio Guadalupano · Operado por M. Sánchez A. · RFC SAAM680901G48
+    </footer>
+  </main>
+
+</body>
+</html>
