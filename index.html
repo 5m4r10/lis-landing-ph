@@ -3,227 +3,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laboratorio Guadalupano</title>
-<meta name="description" content="Laboratorio Guadalupano — laboratorio clínico en Uruapan, Michoacán. Sistema de información en desarrollo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Laboratorio Guadalupano · Análisis clínicos en Uruapan</title>
+<meta name="description" content="Laboratorio Guadalupano: laboratorio de análisis clínicos en Uruapan, Michoacán. Av. Benito Juárez 121 Int. 2, Col. Morelos. Lunes a viernes de 7:00 a 19:00, sábados de 7:00 a 14:00.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "Laboratorio Guadalupano",
+  "url": "https://laboratorioguadalupano.com/",
+  "logo": "https://laboratorioguadalupano.com/logo.svg",
+  "telephone": "+52 452 528 6808",
+  "email": "contacto@laboratorioguadalupano.com",
+  "medicalSpecialty": "Pathology",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Benito Juárez 121 Int. 2, Col. Morelos",
+    "addressLocality": "Uruapan",
+    "addressRegion": "Michoacán",
+    "postalCode": "60050",
+    "addressCountry": "MX"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "14:00" }
+  ]
+}
+</script>
 <style>
+  /* Paleta del sistema de diseño del LIS (colors_and_type.css). Sólo los colores. */
   :root{
-    --paper: #F4F5F1;
-    --paper-line: #DADCD4;
-    --ink: #13233F;
-    --ink-soft: #4A5A73;
-    --teal: #1F6F6E;
-    --teal-soft: #E4EFEE;
-    --stamp-red: #B4472E;
+    --primary: #00B5C2;
+    --primary-hover: #0098A3;
+    --primary-container: #C8F3F8;
+    --on-primary-container: #00363B;
+    --secondary: #D56A00;
+    --tertiary: #2A95A5;
+    --background: #F1F5F7;
+    --card: #FFFFFF;
+    --line: #DCE5EA;
+    --ink: #0F1515;
+    --ink-soft: #3F4848;
+    --ink-faint: #6B7373;
   }
 
   *{ box-sizing: border-box; }
 
-  html, body{
-    margin:0;
-    padding:0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'IBM Plex Mono', monospace;
-    min-height:100vh;
-  }
+  html{ -webkit-text-size-adjust: 100%; }
 
   body{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding: 32px 20px;
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
   }
 
-  @media (prefers-reduced-motion: no-preference){
-    .card{ animation: rise 0.6s ease-out both; }
-    .stamp{ animation: settle 0.5s 0.35s ease-out both; }
-  }
-  @keyframes rise{
-    from{ opacity:0; transform: translateY(14px); }
-    to{ opacity:1; transform: translateY(0); }
-  }
-  @keyframes settle{
-    from{ opacity:0; transform: rotate(-9deg) scale(0.9); }
-    to{ opacity:1; transform: rotate(-6deg) scale(1); }
+  a{ color: var(--on-primary-container); }
+  a:focus-visible, summary:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
 
-  .card{
-    width:100%;
-    max-width: 560px;
-    background: #FFFFFF;
-    border: 1px solid var(--paper-line);
-    position: relative;
-    padding: 44px 40px 36px;
+  .wrap{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 24px;
   }
 
-  /* perforated edge, top and bottom, like a specimen requisition slip */
-  .card::before, .card::after{
-    content:"";
-    position:absolute;
-    left:0; right:0;
-    height:0;
-    border-top: 2px dashed var(--paper-line);
+  header{
+    text-align: center;
+    padding: 16px 0 24px;
   }
-  .card::before{ top: -1px; }
-  .card::after{ bottom: -1px; }
-
-  .eyebrow{
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin: 0 0 18px;
-    display:flex;
-    align-items:center;
-    gap:10px;
+  header img{
+    width: min(100%, 360px);
+    height: auto;
+    display: block;
+    margin: 0 auto 20px;
   }
-  .eyebrow::before{
-    content:"";
-    width:16px; height:1px;
-    background: var(--teal);
-    display:inline-block;
-  }
-
   h1{
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: clamp(28px, 5.5vw, 38px);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 6px;
-    color: var(--ink);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin: 0 0 4px;
   }
-
-  .sub{
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;
-    font-size: 15px;
+  .tagline{
+    margin: 0;
     color: var(--ink-soft);
-    margin: 0 0 28px;
   }
 
-  .divider{
-    border:none;
-    border-top: 1px solid var(--paper-line);
-    margin: 0 0 26px;
-  }
-
-  .field-row{
-    display:flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    padding: 7px 0;
-    border-bottom: 1px dotted var(--paper-line);
-  }
-  .field-row span:first-child{
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 10.5px;
-    color: #8C97A8;
-  }
-  .field-row span:last-child{
-    color: var(--ink);
-    text-align:right;
-  }
-  .field-row a{
-    color: var(--teal);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-  }
-  .field-row a:hover, .field-row a:focus-visible{
-    border-bottom-color: var(--teal);
-  }
-
-  .status-block{
-    margin-top: 30px;
-    display:flex;
-    align-items:center;
-    gap: 20px;
+  .actions{
+    display: flex;
     flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 24px 0 8px;
   }
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--primary);
+  }
+  .btn svg{ width: 20px; height: 20px; flex: none; }
+  .btn--primary{
+    background: var(--primary);
+    color: var(--on-primary-container);
+  }
+  .btn--primary:hover{ background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn--ghost{
+    background: var(--card);
+    color: var(--on-primary-container);
+  }
+  .btn--ghost:hover{ background: var(--primary-container); }
 
-  .stamp{
-    border: 2px solid var(--stamp-red);
-    color: var(--stamp-red);
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.1em;
+  section{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+  h2{
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 8px 14px;
-    transform: rotate(-6deg);
-    white-space: nowrap;
+    color: var(--tertiary);
+    margin: 0 0 12px;
   }
 
-  .barcode{
-    display:flex;
-    align-items:flex-end;
-    gap:2px;
-    height: 30px;
+  dl{ margin: 0; }
+  .row{
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 4px 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
   }
-  .barcode span{
-    display:block;
-    width: 2px;
-    background: var(--ink);
-    opacity: 0.75;
+  .row:first-child{ border-top: none; padding-top: 0; }
+  dt{ color: var(--ink-faint); }
+  dd{ margin: 0; }
+
+  .hours{ display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; }
+  .closed{ color: var(--ink-faint); }
+
+  .areas{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px 24px;
   }
+  .areas li{
+    padding-left: 16px;
+    position: relative;
+  }
+  .areas li::before{
+    content: "";
+    position: absolute;
+    left: 0; top: 0.6em;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--secondary);
+  }
+  .note{
+    margin: 12px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .links{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .links .btn{ justify-content: center; }
 
   footer{
-    margin-top: 34px;
-    padding-top: 16px;
-    border-top: 1px solid var(--paper-line);
-    font-size: 10.5px;
-    color: #97A1AF;
-    letter-spacing: 0.02em;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+    padding: 32px 0 8px;
+  }
+  footer p{ margin: 0 0 6px; }
+  details{ display: inline-block; }
+  summary{
+    cursor: pointer;
+    list-style: none;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+  summary::-webkit-details-marker{ display: none; }
+  details[open] .fiscal{ animation: reveal 0.35s ease-out both; }
+  .fiscal{ display: block; margin-top: 6px; }
+  @keyframes reveal{
+    from{ opacity: 0; transform: translateY(-4px); }
+    to{ opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    details[open] .fiscal{ animation: none; }
   }
 
-  a:focus-visible, button:focus-visible{
-    outline: 2px solid var(--teal);
-    outline-offset: 2px;
+  @media (max-width: 480px){
+    .wrap{ padding-top: 20px; }
+    section{ padding: 16px; }
+    .row{ grid-template-columns: 1fr; gap: 0; }
+    .actions .btn{ flex: 1 1 100%; justify-content: center; }
+    .links{ grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-  <main class="card">
-    <p class="eyebrow">Laboratorio clínico · Uruapan, Michoacán</p>
-    <h1>Laboratorio Guadalupano</h1>
-    <p class="sub">Estamos construyendo nuestro sistema de información de salud.</p>
+  <header>
+    <img src="logo.svg" alt="Laboratorio Guadalupano" width="360" height="83">
+    <h1>Laboratorio de análisis clínicos</h1>
+    <p class="tagline">Uruapan, Michoacán</p>
 
-    <hr class="divider">
-
-    <div class="field-row">
-      <span>Contacto</span>
-      <span><a href="mailto:contacto@laboratorioguadalupano.com">contacto@laboratorioguadalupano.com</a></span>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://wa.me/5214521668947">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Escríbenos por WhatsApp
+      </a>
+      <a class="btn btn--ghost" href="tel:+524525286808">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+        Llamar · 452 528 6808
+      </a>
     </div>
-    <div class="field-row">
-      <span>Ubicación</span>
-      <span>Uruapan, Michoacán, México</span>
-    </div>
-    <div class="field-row">
-      <span>Giro</span>
-      <span>Laboratorio de análisis clínicos</span>
-    </div>
+  </header>
 
-    <div class="status-block">
-      <div class="stamp">En desarrollo</div>
-      <div class="barcode" aria-hidden="true">
-        <span style="height:60%"></span><span style="height:100%"></span><span style="height:40%"></span>
-        <span style="height:80%"></span><span style="height:55%"></span><span style="height:100%"></span>
-        <span style="height:30%"></span><span style="height:70%"></span><span style="height:90%"></span>
-        <span style="height:45%"></span><span style="height:100%"></span><span style="height:60%"></span>
+  <main>
+    <section aria-labelledby="visitanos">
+      <h2 id="visitanos">Visítanos</h2>
+      <dl>
+        <div class="row">
+          <dt>Dirección</dt>
+          <dd>
+            Av. Benito Juárez 121 Int. 2, Col. Morelos<br>
+            C.P. 60050, Uruapan, Michoacán<br>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Benito%20Ju%C3%A1rez%20121%2C%20Morelos%2C%2060050%20Uruapan%2C%20Mich." target="_blank" rel="noopener">Ver en el mapa</a>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Horario</dt>
+          <dd class="hours">
+            <span>Lunes a viernes</span><span>7:00 a 19:00</span>
+            <span>Sábado</span><span>7:00 a 14:00</span>
+            <span class="closed">Domingo</span><span class="closed">Cerrado</span>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Correo</dt>
+          <dd><a href="mailto:contacto@laboratorioguadalupano.com">contacto@laboratorioguadalupano.com</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="estudios">
+      <h2 id="estudios">Estudios</h2>
+      <ul class="areas">
+        <li>Química clínica</li>
+        <li>Hematología</li>
+        <li>Uroanálisis</li>
+        <li>Parasitología y coprología</li>
+        <li>Serología e inmunología</li>
+        <li>Hormonas</li>
+        <li>Marcadores tumorales</li>
+        <li>Coagulación</li>
+        <li>Microbiología</li>
+      </ul>
+      <p class="note">Pregúntanos por WhatsApp por tu estudio, su preparación y su costo.</p>
+    </section>
+
+    <section aria-labelledby="resultados">
+      <h2 id="resultados">Resultados en línea</h2>
+      <div class="links">
+        <a class="btn btn--ghost" href="https://pacientes.laboratorioguadalupano.com/portal-paciente/login">Portal de pacientes</a>
+        <a class="btn btn--ghost" href="https://medicos.laboratorioguadalupano.com/portal-medico/login">Portal de médicos</a>
       </div>
-    </div>
-
-    <footer>
-      Laboratorio Guadalupano · Operado por M. Sánchez A. · RFC SAAM680901G48
-    </footer>
+    </section>
   </main>
 
+  <footer>
+    <p>© 2026 Laboratorio Guadalupano</p>
+    <details>
+      <summary>Datos fiscales</summary>
+      <span class="fiscal">Operado por Mario Sánchez Aguilar · RFC SAAM680901G48</span>
+    </details>
+  </footer>
+
+</div>
 </body>
 </html>
